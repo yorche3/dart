@@ -1,8 +1,6 @@
-/// Support for doing something awesome.
+/// Módulo `efficient_sort` de la especificación 08_Efficient_Sort.
 ///
-/// More dartdocs go here.
+/// El contrato público se declara en el paso `contract_stub` (4b).
 library;
 
 export 'src/efficient_sort_base.dart';
-
-// TODO: Export any libraries intended for clients of this package.

@@ -1,16 +1,5 @@
-import 'package:efficient_sort/efficient_sort.dart';
-import 'package:test/test.dart';
-
-void main() {
-  group('A group of tests', () {
-    final awesome = Awesome();
-
-    setUp(() {
-      // Additional setup goes here.
-    });
-
-    test('First Test', () {
-      expect(awesome.isAwesome, isTrue);
-    });
-  });
+void suiteEfficientSortTests() {
+  // Los casos se conectan en el paso `suite` (4c).
 }
+
+void main() => suiteEfficientSortTests();
