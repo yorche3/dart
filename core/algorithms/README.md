@@ -13,6 +13,7 @@ Los módulos de esta fase usan **indicadores de fallo compatibles con el lenguaj
 | [`naive_sort/`](naive_sort/) | [05_Naive_Sort](https://yorche3.github.io/programming_languages/core/algorithms/05_Naive_Sort/) | `dart test` + `pubspec.yaml` + `package:test` | 3 | ✅ |
 | [`data_structures_basics/`](data_structures_basics/) | [06_Data_Structures_Basics](https://yorche3.github.io/programming_languages/core/algorithms/06_Data_Structures_Basics/) | `dart test` + `pubspec.yaml` + `package:test` | 4 | ✅ |
 | [`data_structures_advanced/`](data_structures_advanced/) | [07_Data_Structures_Advanced](https://yorche3.github.io/programming_languages/core/algorithms/07_Data_Structures_Advanced/) | `dart test` + `pubspec.yaml` + `package:test` | 23 | ✅ |
+| [`efficient_sort/`](efficient_sort/) | [08_Efficient_Sort](https://yorche3.github.io/programming_languages/core/algorithms/08_Efficient_Sort/) | `dart test` + `pubspec.yaml` + `package:test` | 56 | ✅ |
 
 ---
 
@@ -42,6 +43,19 @@ algorithms/
 │   │   ├── run_tests.dart
 │   │   └── data_structures_basics_test.dart  # 4 tests
 │   ├── example/
+│   └── README.md
+├── efficient_sort/               # 08_Efficient_Sort
+│   ├── pubspec.yaml
+│   ├── lib/
+│   │   ├── efficient_sort.dart   # Export público
+│   │   └── src/
+│   │       └── efficient_sort_base.dart  # EfficientSort, RedBlackTree, RedBlackNode
+│   ├── test/
+│   │   ├── run_tests.dart
+│   │   └── efficient_sort_test.dart  # 56 tests
+│   ├── analysis_options.yaml
+│   ├── CHANGELOG.md
+│   ├── .gitignore
 │   └── README.md
 └── naive_sort/                   # 05_Naive_Sort
     ├── pubspec.yaml
@@ -89,6 +103,10 @@ dart pub get && dart test
 
 # Data Structures Advanced Tests
 cd data_structures_advanced
+dart pub get && dart test
+
+# Efficient Sort Tests
+cd efficient_sort
 dart pub get && dart test
 ```
 
