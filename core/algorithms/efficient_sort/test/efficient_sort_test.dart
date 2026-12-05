@@ -271,6 +271,18 @@ void suiteEfficientSortTests() {
                   original,
                   reason: '$subject should not alter its input',
                 );
+                // Independencia real del respaldo: mutar la salida no debe
+                // tocar la entrada, no basta con que no sea identica.
+                if (output!.isNotEmpty) {
+                  output[0] = 99;
+                  expect(
+                    input,
+                    original,
+                    reason:
+                        '$subject should keep its output independent from its '
+                        'input',
+                  );
+                }
               }
             }
           });
@@ -307,6 +319,11 @@ void suiteEfficientSortTests() {
         final List<int> arr = List<int>.of(fixture);
         final List<int>? built = EfficientSort.heapBuild(arr);
         expect(built, isNotNull, reason: 'heapBuild should return the heap');
+        expect(
+          identical(built, arr),
+          isTrue,
+          reason: 'heapBuild should mutate and return the same container',
+        );
         final List<int> heap = built ?? <int>[];
         expect(
           sortedCopy(heap),
@@ -337,6 +354,19 @@ void suiteEfficientSortTests() {
       );
     });
 
+    test('heapBuild on empty and singleton', () {
+      expect(
+        EfficientSort.heapBuild(<int>[]),
+        isEmpty,
+        reason: 'heapBuild should accept an empty list and keep it empty',
+      );
+      expect(
+        EfficientSort.heapBuild([1]),
+        [1],
+        reason: 'heapBuild should accept a singleton and leave it unchanged',
+      );
+    });
+
     test('siftDown invalid arguments', () {
       final List<int> arr = [1, 2, 3];
       const List<List<int>> invalidSizeRoot = [
@@ -345,6 +375,7 @@ void suiteEfficientSortTests() {
         [3, -1],
         [3, 3],
         [2, 2],
+        [0, 0],
       ];
       for (final List<int> args in invalidSizeRoot) {
         expect(
