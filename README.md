@@ -11,7 +11,7 @@ Usa `pubspec.yaml` como manifiesto de proyecto y **package:test** como framework
 | Módulo | Descripción |
 |--------|-------------|
 | [`core/foundations/`](core/foundations/) | **Fase 0 — Fundamentos**: `helloworld`, `hellouser`, `calculator`, `numbers` |
-| [`core/algorithms/`](core/algorithms/) | **Fase 1 — Algoritmos Puros**: `naive_sort`, `data_structures_basics`, `data_structures_advanced` |
+| [`core/algorithms/`](core/algorithms/) | **Fase 1 — Algoritmos Puros**: `naive_sort`, `data_structures_basics`, `data_structures_advanced`, `efficient_sort` |
 
 ---
 
@@ -44,6 +44,10 @@ dart pub get && dart test
 
 # Data Structures Advanced Tests
 cd core/algorithms/data_structures_advanced
+dart pub get && dart test
+
+# Efficient Sort Tests
+cd core/algorithms/efficient_sort
 dart pub get && dart test
 ```
 
